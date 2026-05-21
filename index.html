@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Tamu</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg,#4facfe,#00f2fe);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .container{
+      background:#fff;
+      width:100%;
+      max-width:500px;
+      padding:30px;
+      border-radius:15px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:25px;
+      color:#333;
+    }
+
+    .input-group{
+      margin-bottom:20px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:bold;
+      color:#555;
+    }
+
+    input,
+    textarea{
+      width:100%;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      outline:none;
+      transition:0.3s;
+    }
+
+    input:focus,
+    textarea:focus{
+      border-color:#4facfe;
+      box-shadow:0 0 5px rgba(79,172,254,0.5);
+    }
+
+    textarea{
+      resize:none;
+      height:100px;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:8px;
+      background:#4facfe;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#008cdd;
+    }
+
+    .guest-list{
+      margin-top:30px;
+    }
+
+    .guest-item{
+      background:#f7f9fc;
+      padding:15px;
+      border-left:5px solid #4facfe;
+      border-radius:10px;
+      margin-bottom:15px;
+    }
+
+    .guest-item h3{
+      margin-bottom:5px;
+      color:#333;
+    }
+
+    .guest-item p{
+      color:#666;
+      font-size:14px;
+      margin-bottom:5px;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:20px;
+      color:#777;
+      font-size:13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Buku Tamu</h1>
+
+    <form id="guestForm">
+      <div class="input-group">
+        <label>Nama</label>
+        <input type="text" id="name" placeholder="Masukkan nama" required>
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Masukkan email" required>
+      </div>
+
+      <div class="input-group">
+        <label>Pesan</label>
+        <textarea id="message" placeholder="Tulis pesan..." required></textarea>
+      </div>
+
+      <button type="submit">Kirim</button>
+    </form>
+
+    <div class="guest-list" id="guestList"></div>
+
+    <div class="footer">
+      © 2026 Buku Tamu Digital
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("guestForm");
+    const guestList = document.getElementById("guestList");
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+
+      const guestItem = document.createElement("div");
+      guestItem.classList.add("guest-item");
+
+      guestItem.innerHTML = `
+        <h3>${name}</h3>
+        <p><strong>Email:</strong> ${email}</p>
+        <p>${message}</p>
+      `;
+
+      guestList.prepend(guestItem);
+
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
